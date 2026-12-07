@@ -1,306 +1,112 @@
-# Results — "Asymmetric Reversals"
+# FINAL RESULTS ANALYSIS
 
-**Paper:** Federico Baldi-Lanfranchi, Pierre Collin-Dufresne and Kent Daniel (2026),
-"Asymmetric Reversals", NBER Working Paper 35840, October 2026,
-<http://www.nber.org/papers/w35840>.
+**Asymmetric Reversals** · Federico Baldi-Lanfranchi, Pierre Collin-Dufresne, and Kent D. Daniel · NBER Working Paper 35840, October 2026
 
-All numbers below are read from the files in `results/` written by the final
-run of `python -m exp.<name>`. Returns, alphas and slopes are in decimal units
-per month unless stated (0.0039 = 0.39%/month); t-statistics use Newey-West
-standard errors with automatic lag selection.
+QuantCodeAutomata replication review · 7 December 2026 · Audited release `asymrev_20261128_r1`
 
-**Executed sample.** Daily decomposition January 2011 – December 2022
-(3,020 trading days; daily bars loaded from January 2008 for the lookback
-windows); monthly predictive tests use formation months
-January 2011 – November 2022 (143 months); the impulse responses and the ASRES
-regressions start in January 2012 (after the 252-day lag window); ASRES
-portfolios are formed December 2012 – November 2022 and held January 2013 –
-December 2022 (120 months) after a two-year burn-in. The investable universe
-holds 1,084–1,780 stocks per month
-(2,479 distinct securities). The paper's sample is January 1972 – December
-2022; see "Deviations from the paper".
+## Executive Summary
 
-**Verdict rule.** "reproduced": within the paper's reported range, or within
-10% of the paper's value with the same sign, and the paper's qualitative
-statement holds; "not reproduced": opposite sign, more than 50% away from the
-paper's value, or the paper's qualitative statement (significance, ranking,
-monotonicity) fails; otherwise "partially reproduced".
+**Verdict — partial replication.** Stocks with the highest past residual returns subsequently underperform those with the lowest in the part of our data that overlaps the paper. On historical holdings of the iShares Russell 1000 ETF (IWB), the expanded model gives **−0.62% per month for RES** across 17 usable months. The paper reports −1.11% over 1972–2022. The asymmetric forecast portfolio (ASRES) gives **−1.13%** across 12 usable months. The paper reports **+1.18%** over 1974–2022. Our panels support the direction of simple reversal in the overlap. They do not establish the reported ASRES premium or the faster rebound after negative shocks. [Paper and publication record](https://www.nber.org/papers/w35840)
 
----
+**What changed since the November QCA report.** The previous report recorded −0.39% for RES and +0.37% for ASRES on its 2011–2022 panel. We audited the supplied archive, repaired the earnings-date loader and the Figure 1 benchmark comparison, and ran controlled comparisons on two separately constructed panels. We report the November figures as originally published. The difference from the previous report combines changes in inputs, formation rules, and calendar coverage. The matched comparisons below isolate individual changes where the data allow.
 
-## Experiment 1 — Daily Cross-Sectional Return Decomposition and Goodness-of-Fit Evaluation
+[Original 2011–2022 run](RESULTS_2011_2022.md) · [Aggregate comparisons and figures](audit_20261207/) · [PDF edition](../docs/Asymmetric_Reversals_Replication.pdf)
 
-Daily WLS cross-sectional regressions of excess returns on rank-standardized
-characteristics (Section 3, Eq. 1–4) and Fama-French 49 industry dummies, with
-weights equal to beginning-of-month market equity winsorized at the 80th NYSE
-percentile; returns in the [-1, +1] earnings-announcement window are moved to
-the systematic component. Annual adjusted R² (Section 3.1, Figure 1) is
-compared with stock-by-stock FF3 time-series regressions estimated within each
-month. Files: `exp1_summary.json`, `exp1_adj_r2.png`.
+## Results Comparison
 
-| Metric (average annual adjusted R², WLS) | Paper | Replication | Verdict |
-|---|---|---|---|
-| Characteristics + industries | ≈20% | 29.1% | partially reproduced |
-| Characteristics only | ≈17% | 21.9% | partially reproduced |
-| Stock-by-stock FF3 (implied: 20% − 11 pp) | ≈9% | 13.6% | not reproduced |
-| Gap char + ind minus FF3 | ≈11 pp | 15.6 pp | partially reproduced |
-| Gap char only minus FF3 | ≈8 pp | 8.4 pp | reproduced |
-| Peak R² near the end of the sample | ≈40% | 39.9% (2022) | reproduced |
-| Ranking char+ind > char > FF3 | holds | holds (also OLS: 20.8% > 16.1% > 11.5%) | reproduced |
+Returns are next-month gross portfolio spreads before trading costs, in percent per month. RES buys the highest past residual returns and sells the lowest, so a negative number indicates reversal. ASRES buys the highest forecast of future residual return and sells the lowest, so a positive number indicates a profitable forecast. The authors reverse the simple RES portfolio to **low minus high** when comparing trading strategies in Table 7.
 
-The paper's averages cover 1972–2022, during which R² rises over time; the
-replication covers only 2011–2022, the late part of the paper's sample where
-the paper's Figure 1 shows higher values, so higher levels are expected. The
-paper's average for this sub-period is not stated in the text, so the level
-difference is not attributed to the sample period.
+| Portfolio | Paper | IWB through Dec 2022 | QCA through Dec 2022 | IWB after 2022 | QCA after 2022 |
+|---|---:|---:|---:|---:|---:|
+| RES, high minus low | −1.11% (Table 1) | −0.62% (17) | −0.43% (51) | +0.93% (11) | +1.09% (41) |
+| ASRES, highest minus lowest forecast | +1.18% (Table 7) | −1.13% (12) | −0.31% (11) | −0.17% (10) | −0.08% (41) |
 
-## Experiment 2 — Short-Term Reversal in Residual Returns vs. Momentum in Systematic Returns
+Parentheses in the panel columns count observed holding months. Each row uses the expanded model, capped capitalization weights and an earnings-announcement proxy. Both the paper and our weighted runs set residuals to zero in a three-trading-day earnings window and skip the last formation-day return. We date that window from SEC filings. The paper uses Compustat announcement dates. QCA's 11 usable ASRES months through 2022 cover February through December 2022. IWB's 12 are scattered between September 2018 and January 2022. The price histories end in December 2024 for IWB and August 2026 for QCA. All of these dates precede publication of the paper.
 
-Monthly RES and SYS (sums of the daily components, skipping the last trading
-day of the month) sorted into NYSE-breakpoint quintiles, value-weighted with
-winsorized market equity (Section 4, Table 1). Files: `exp2_table1_sorts.csv`,
-`exp2_summary.json`, `exp2_quintile_returns.png`.
+### Summary of Experiment Results
 
-| Metric | Paper | Replication | Verdict |
-|---|---|---|---|
-| RES High−Low RET_{m+1} | −1.11% (t = −8.51) | −0.39% (t = −3.27) | not reproduced |
-| RES High−Low FF6 alpha | −1.08% (t = −7.42) | −0.33% (t = −3.67) | not reproduced |
-| SYS High−Low RET_{m+1} | +0.86% (t = 5.35) | +0.25% (t = 0.84) | not reproduced |
-| SYS High−Low FF6 alpha | +0.84% (t = 4.39) | +0.40% (t = 1.17) | not reproduced |
-| RES quintile returns monotonic (reversal) | monotonic | 1.10, 1.06, 0.93, 0.87, 0.71% — monotonic | reproduced |
-| SYS quintile returns (continuation) | monotonic | 0.77, 0.97, 0.97, 1.05, 1.02% — not monotonic | not reproduced |
-| SUE median, SYS Low → High | −0.01 → 0.06, monotonic | 0.197, 0.244, 0.267, 0.247, 0.235 — not monotonic | not reproduced |
-| SUE median flat across RES quintiles | flat | 0.207, 0.255, 0.275, 0.251, 0.222 — hump-shaped | partially reproduced |
+#### Experiment 1: Daily cross-sectional return decomposition and goodness of fit
 
-The direction of both effects holds (residual reversal, systematic
-continuation), but the magnitudes are about one third of the paper's, and the
-SYS spread is not significant over 143 months. For comparison, the
-Fama-French short-term reversal factor averages 0.165%/month over 2013–2022
-against 0.421%/month over 1974–2022 (ratio 0.39; `exp6_meta.json`), so reversal profits were
-weaker in the replication period than in the paper's full sample; this was
-checked on the factor itself, not on the paper's RES portfolios for 2011–2022,
-which the paper does not report, so the gap is not attributed to the sample
-period alone.
+The paper reports average annual adjusted R² of roughly 17% using characteristics and 20% after adding industries, with a late peak near 40%. The repaired Figure 1 uses weighted least squares and compares each specification with a stock-level Fama–French three-factor model (FF3) on the same stock-days. Its right panel measures the annual difference in **percentage points**. The archive had plotted a second set of R² levels there.
 
-## Experiment 3 — Spanning Idiosyncratic Volatility (IVOL) and Mispricing with Asymmetric Idiosyncratic Reversal (AIR)
+| Panel | Years through the paper endpoint | Mean annual adjusted R², characteristics only | Mean with industries | 2022 with industries | 2022 gap over FF3 |
+|---|---|---:|---:|---:|---:|
+| IWB historical holdings | 2015–2022 | 20.95% | 27.79% | 37.97% | +15.69 pp |
+| QCA | 2018–2022 | 28.91% | 36.21% | 41.98% | +18.47 pp |
 
-RES⁺, RES⁻, IVOL and concentration measures (Section 5.1, Eq. 14–15);
-Fama-MacBeth regressions of next-month returns (Table 2, WLS with the six
-Fama-French controls; OLS and no-control versions also saved), IVOL horizon
-dependence (Figure 2), regressions within mispricing quintiles (Table 3,
-2011–2016, 65–68 months per quintile) and concavity (Table 4). Files: `exp3_eq15_ivol_on_res.csv`,
-`exp3_table2_spanning_ivol.csv`, `exp3_figure2_ivol_horizon.csv`, `exp3_figure2_ivol_horizon.png`,
-`exp3_table3_misp.csv`, `exp3_table4_concavity.csv`, `exp3_summary.json`.
+![Annual adjusted R² on IWB and QCA and the percentage-point gap over FF3, by year.](audit_20261207/annual_fit.png)
 
-| Metric | Paper | Replication | Verdict |
-|---|---|---|---|
-| Eq. 15 slope on RES⁺ | +0.078 | +0.077 (t = 99.0) | reproduced |
-| Eq. 15 slope on RES⁻ | −0.067 | −0.075 (t = −73.3) | partially reproduced |
-| Eq. 15 average adjusted R² | 81.6% | 72.3% | partially reproduced |
-| Table 2: IVOL alone | −0.195 (t = −5.28) | −0.049 (t = −0.46) | not reproduced |
-| Table 2: RES⁺ (joint with RES⁻) | −0.063 (t = −12.36) | −0.030 (t = −2.62) | not reproduced |
-| Table 2: RES⁻ (joint with RES⁺) | −0.035 (t = −4.28) | −0.012 (t = −0.88) | not reproduced |
-| Table 2: RES⁺ − RES⁻ asymmetry | t = −3.54 | −0.018 (t = −0.87) | not reproduced |
-| Table 2: IVOL with RES⁺, RES⁻ | +0.050 (t = 1.26), insignificant | +0.155 (t = 0.60), insignificant | partially reproduced |
-| Figure 2: H = 1, 1-day holding, IVOL t-stat | +10.3 | −0.52 | not reproduced |
-| Figure 2: positive for short H at the 1-day horizon, negative at longer horizons | holds | 1-day t-stats are negative for H ≤ 7 (−0.13 to −0.66) and small positive for H ≥ 12 (all \|t\| < 0.7); 5- and 21-day t-stats are negative for all H except 21-day H ≥ 19 (min −1.88) | not reproduced |
-| Table 3: IVOL alone, Overpriced quintile | −0.342 (t = −6.11) | −0.147 (t = −0.54) | not reproduced |
-| Table 3: IVOL with RES⁺, RES⁻, Overpriced | +0.038 (t = 0.40) | +0.254 (t = 0.38) | partially reproduced |
-| Table 3: IVOL insignificant with RES⁺, RES⁻ in all 5 quintiles | holds | t = −1.27, 1.20, −0.27, −2.07, 0.38 (quintile 4 significant) | not reproduced |
-| Table 4: CONC⁺ | +0.007 (t = 3.68) | +0.004 (t = 0.71) | not reproduced |
-| Table 4: CONC⁻ | +0.013 (t = 5.40) | +0.004 (t = 0.66) | not reproduced |
-| Table 4: CONC (with SYS) | +0.010 (t = 6.41) | +0.006 (t = 1.86) | not reproduced |
+The first year in each panel is partial. Adding industries improves fit in every observed year. Agreement near the 2022 peak is evidence about that year only. The much shorter windows cannot validate the authors' 51-year average.
 
-The cross-sectional link between IVOL and AIR (Eq. 15) is reproduced. In the
-predictive regressions the signs agree with the paper (RES⁺ more negative than
-RES⁻, CONC positive, IVOL loses its sign once RES⁺ and RES⁻ are added), but
-only RES⁺ is significant: over 2011–2022 the standalone IVOL effect is itself
-insignificant, so the spanning result cannot be tested with power.
+#### Experiment 2: Short-term residual reversal and systematic momentum
 
-## Experiment 4 — Spanning the Short-Term Anomaly Zoo with AIR, Concentration, and Systematic Returns
+In the earlier price-only audit through 2022, simple RES was −0.43% on IWB (t = −1.24, 27 months) and −0.60% on QCA (t = −1.54, 54 months). Systematic return (SYS) was +1.04% on IWB (t = 0.70, 16 months) and +0.10% on QCA (t = 0.17, 52 months). The authors report +0.86% for SYS (t = 5.35). Both portfolios had the paper's sign in the overlap. The monthly SYS estimates are too imprecise to establish continuation.
 
-Thirteen one-day-skipped short-horizon characteristics (Appendix E.1) regressed
-on RES⁺/RES⁻ (Table 6 Panel A) and used in WLS Fama-MacBeth return
-regressions with the six controls alone (Panel B) and with RES⁺, RES⁻
-(Panel C), + CONC (Panel D), + SYS (Panel E). Files:
-`exp4_table6_spanning.csv`, `exp4_summary.json`, `exp4_table6_tstats.png`.
+The four-way comparison isolates weights and earnings treatment on the expanded IWB panel. Each row holds formation stocks and observed months fixed across its four specifications. All columns use the same 14 price characteristics.
 
-| Metric | Paper | Replication | Verdict |
-|---|---|---|---|
-| Panel A adjusted R², IVOL^FF3 / Ret Vol / MAX / MAX5 / Lag Ret | 50–70% | 57.1% / 54.1% / 39.3% / 55.3% / 52.8% | partially reproduced (4 of 5 in range) |
-| Panel B: IVOL^FF3, Ret Vol, MAX, MAX5, SMAX, Lag Ret, Turnover significantly negative | 7 significant | 0 significant (t: −0.09, 0.24, −1.22, −1.47, −1.72, −0.78, 0.19) | not reproduced |
-| Panel C: Skew, ISkew, MAX, MAX5, SMAX, Lag Ret turn significantly positive | 6 significant | 0 significant | not reproduced |
-| Panel C: IVOL^FF3, Ret Vol, Coskew, Amihud, Zero Trades, Spread, Turnover insignificant | insignificant | insignificant (max \|t\| = 1.43) | reproduced |
-| Panel E: no characteristic significant | 0 of 12 | 0 of 12 | reproduced |
-| RES⁺, RES⁻, CONC, SYS significant in all specifications | holds | median t across characteristics in Panel E: RES⁺ −1.39, RES⁻ 0.11, CONC 1.89, SYS −0.22 | not reproduced |
+| Signal | Equal weights | Equal weights + earnings dates | Capped cap weights | Capped cap weights + earnings dates | Months |
+|---|---:|---:|---:|---:|---:|
+| RES | −0.115% | −0.099% | −0.077% | −0.030% | 39 |
+| ASRES | +0.157% | −0.074% | −0.078% | +0.047% | 17 |
 
-Because no characteristic predicts returns on its own in 2011–2022 (Panel B),
-the insignificance in Panels C–E does not demonstrate spanning; the Panel A
-fits, which do not depend on return predictability, are close to the paper's.
+#### Experiment 3: Idiosyncratic volatility, mispricing, and signed residuals
 
-## Experiment 5 — Daily Impulse-Response Dynamics of Signed Residual and Systematic Shocks
+The price-only audit recovers the strong same-month relation between idiosyncratic volatility (IVOL) and the two signed residual sums. Adjusted R² is 87.8% on IWB and 88.8% on QCA, versus 81.6% in equation (15). All three quantities use the same daily residuals. The separate prediction test is weaker. The paper's Table 2 difference between the positive- and negative-residual slopes is −0.028 (t = −3.54). Our equal-weight regressions without the six paper controls yield −0.033 (t = −1.21) on IWB and +0.074 (t = 1.54) on QCA.
 
-Daily WLS Fama-MacBeth regressions of returns on 252 lags of ε̃⁺, ε̃⁻, r̃⁺,
-r̃⁻ (dense, Eq. 19, 1,008 slopes) and on the 27-knot degree-1 spline
-projection (Eq. 22–24, 81 slopes); impulse responses compounded as in
-Eq. 20–21 and averaged over 2,516 start dates. Files: `exp5_irf_summary.csv`,
-`exp5_monthly_aggregation.csv`, `exp5_meta.json`, `exp5_irf.png`,
-`exp5_monthly_aggregation.png`. "Reversal" is the largest move of the price
-path back toward zero relative to the 1% shock.
+Linking the published mispricing scores (MISP) produced 10,216 security-month matches for 358 securities. Only 22 IWB formation months supported the quintile sort. Annualized IVOL rose from 16.08% in the underpriced group to 27.06% in the overpriced group. The link relies on an IPO reference file with selective issuer coverage. Table 3's full-sample conditional results remain open. The combined concentration coefficient in the price-only Table 4 test was also weak (t = −0.49 on IWB and −0.04 on QCA).
 
-| Metric | Paper | Replication (dense / spline) | Verdict |
-|---|---|---|---|
-| Rebound after −1% ε̃ shock | ≈21 bp | 10.0 bp / 8.5 bp | not reproduced |
-| Horizon of the ε̃⁻ rebound | ≈1.5 months (≈32 days) | 48 / 54 days | not reproduced |
-| Share of the ε̃⁻ reversal on day 1 | 29% | 13.5% / 12.7% | not reproduced |
-| Fall after +1% ε̃ shock | ≈19 bp | 11.0 bp / 7.9 bp | partially reproduced (dense) / not reproduced (spline) |
-| Horizon of the ε̃⁺ reversal | ≈2.5 months (≈53 days) | 52 / 46 days | reproduced (dense) / partially reproduced (spline) |
-| Share of the ε̃⁺ reversal on day 1 | 4% | 17.8% / 29.2% | not reproduced |
-| First-week reversal ε̃⁻ ≈ 2 × ε̃⁺ | ≈2× | 0.94× / 0.52× | not reproduced |
-| Systematic short-term reversal | 3–5 bp | r̃⁺ 3.7 bp, r̃⁻ 5.2 bp / 0.3 bp | reproduced (dense) / not reproduced (spline) |
-| Systematic response at 252 days, +1% | +1.13% | +0.87% / +1.13% | partially reproduced / reproduced |
-| Systematic response at 252 days, −1% | −1.19% | −1.21% / −1.13% | reproduced / reproduced |
-| Spline bands narrower than dense bands | holds | 95% band width at τ = 21: ε̃⁺ 3.8 vs 5.2 bp, ε̃⁻ 3.9 vs 4.8 bp, r̃⁺ 4.9 vs 18.1 bp | reproduced |
-| Triangular monthly weights peak at lags 21–22 | 21–22 | 21–22 | reproduced |
-| Monthly slopes implied by the daily spline: RES⁺ dominates RES⁻ | holds | RES⁺ −0.019, RES⁻ −0.039 | not reproduced |
+#### Experiment 4: Spanning the short-horizon anomalies
 
-In the 252-lag spline regressions, which also control for systematic shocks
-and longer lags, the day-1 coefficient on ε̃⁺ (−0.022) exceeds that on ε̃⁻
-(−0.011) (`exp5_monthly_aggregation.csv`), while the implied monthly slope is
-larger in magnitude for RES⁻ (−0.039 vs −0.019, `exp5_meta.json`). The cause
-of the slower ε̃⁻ reversal relative to the paper was not identified.
+The price-only audit could test 11 of the 13 characteristics on IWB and 10 on QCA. Just one IWB characteristic, SMAX, cleared the two-sided 5% threshold in the baseline specification. None cleared it in the full IWB specification. SMAX remained significant on QCA (t = −2.50). Losing significance when most baseline effects are already weak provides little evidence that signed residuals explain the published set of anomalies.
 
-## Experiment 6 — Out-of-Sample Asymmetric Residual Return Factor (ASRES) Construction and Performance Evaluation
+#### Experiment 5: Daily responses to positive and negative shocks
 
-Daily WLS spline regressions of 21-day forward excess returns on lags 2–252 of
-ε̃⁺, ε̃⁻ and r̃ (Eq. 25), expanding-window averages of the implied lag
-coefficients using only regressions whose 21-day return is realized before
-formation (Eq. 26–27), ASRES = μ̂²¹ + 0.40 (μ̂^full − μ̂²¹) (Eq. 28), and
-NYSE-breakpoint quintile long-short factors (Tables 7–9). Files:
-`exp6_table7_factors.csv`, `exp6_table8_loadings.csv`,
-`exp6_table9_robustness.csv`, `exp6_lambda_bar_final.csv`, `exp6_meta.json`,
-`exp6_factors_cumulative.png`, `exp6_lambda_bar.png`.
+The paper's unrestricted daily regression has 1,008 slopes and an intercept. The price-only audit required 1,010 complete stock histories on a given day. The maxima were 957 on IWB and 102 on QCA. Neither panel identified the unrestricted response. We estimated the paper's restricted spline alternative and tested the sum of the signed responses to +1% and −1% residual shocks. A positive early sum would support a faster rebound after losses.
 
-| Metric (Table 7) | Paper | Replication | Verdict |
-|---|---|---|---|
-| STREV mean / SR | 0.26% / 0.22 | 0.09% (t = 0.35) / 0.09 | not reproduced |
-| RES Char mean / SR | 0.88% / 1.52 | 0.30% (t = 1.55) / 0.44 | not reproduced |
-| RES Char+Ind mean / SR | 0.95% / 1.82 | 0.24% (t = 1.52) / 0.44 | not reproduced |
-| RES Char+Ind+ZeroEAD mean / SR | 1.07% / 2.12 | 0.35% (t = 2.56) / 0.70 | not reproduced |
-| ASRES mean | 1.18% (t = 10.56) | 0.37% (t = 2.23) | not reproduced |
-| ASRES annualized volatility | 5.6% | 7.2% | partially reproduced |
-| ASRES annualized SR | 2.55 | 0.61 | not reproduced |
-| Sharpe ranking STREV < RES variants < ASRES | holds | 0.09 < 0.44 ≈ 0.44 < 0.70, ASRES 0.61 below ZeroEAD | not reproduced |
-| ASRES CAPM alpha | 1.21% (t = 15.02) | 0.10% (t = 0.73) | not reproduced |
-| ASRES FF6 alpha | 1.08% (t = 8.04) | 0.26% (t = 2.53) | not reproduced |
-| ASRES FF6+REV alpha | 0.98% (t = 13.69) | 0.20% (t = 1.95) | not reproduced |
+| Five-trading-day response sum | Estimate | Pointwise 95% interval |
+|---|---:|---:|
+| IWB | −0.0170 pp | [−0.0338, −0.00025] pp |
+| QCA | −0.077 pp | [−0.238, +0.083] pp |
 
-| Loading (Table 8) | Paper | Replication | Verdict |
-|---|---|---|---|
-| REV | +0.23 (t = 8.21) | +0.36 (t = 5.90) | not reproduced (56% larger) |
-| RMW | +0.17 | −0.09 (t = −1.65) | not reproduced |
-| HML | +0.11 | −0.03 (t = −0.48) | not reproduced |
-| UMD | +0.08 | +0.00 (t = 0.03) | not reproduced |
-| SMB | −0.11 | +0.21 (t = 3.70) | not reproduced |
+At five days the IWB estimate is small and points in the opposite direction. At 21 trading days both intervals include zero. These pointwise spline results leave the paper's unrestricted response curves unverified.
 
-| Group (Table 9) | Paper mean / SR | Replication mean / SR | Verdict |
-|---|---|---|---|
-| Micro | 1.35% / 1.18 | 0.60% (t = 2.20) / 0.62 | not reproduced |
-| Small | 1.43% / 2.43 | 0.37% (t = 2.02) / 0.57 | not reproduced |
-| Large | 1.16% / 2.03 | 0.23% (t = 1.21) / 0.35 | not reproduced |
-| Mega | 0.89% / 1.74 | 0.29% (t = 2.26) / 0.59 | not reproduced |
-| Post-decimalization | 0.60% (t = 6.38) / 1.41 | 0.37% (t = 2.23) / 0.61 | partially reproduced (mean) / not reproduced (SR) |
-| Pre-decimalization | 1.65% / 3.66 | — | not reproduced (outside the sample) |
+#### Experiment 6: Out-of-sample asymmetric residual return factor
 
-The replication period lies entirely in the paper's post-decimalization
-subsample, whose ASRES mean (0.60%) is the relevant benchmark; the replicated
-0.37% is 38% lower. The ASRES and RES factors remain positive and, with FF6
-alpha t = 2.5–2.9 for ASRES and RES ZeroEAD, the zeroing of earnings
-announcement windows raises the RES factor's Sharpe ratio from 0.44 to 0.70,
-in line with the paper's progression across RES variants.
+We used the archive's expanding historical coefficient estimates and 21-trading-day outcomes. The first daily forecast regressions require 252 days of history. We exclude holding months in the first two years from the start of the decomposition. For the comparison below we fixed capitalization weights, the repaired earnings-date rule, formation eligibility and observed holding months within each row. The expanded model adds filing-dated financial information, log capitalization, log price and FF49 industries to the 14 price characteristics. Of 47 candidate characteristics, 39 on IWB and 42 on QCA entered at least once.
 
----
+| Panel and signal | Price model | Expanded model | Paired change | 95% interval for change | Months |
+|---|---:|---:|---:|---:|---:|
+| IWB · RES | +0.064% | −0.012% | −0.076 pp | [−0.523, +0.371] pp | 28 |
+| IWB · ASRES | −0.357% | −0.696% | −0.339 pp | [−1.157, +0.479] pp | 22 |
+| QCA · RES | +0.246% | +0.247% | +0.001 pp | [−0.718, +0.721] pp | 92 |
+| QCA · ASRES | +0.053% | −0.125% | −0.178 pp | [−1.253, +0.898] pp | 52 |
 
-## Deviations from the paper
+![Paired changes in the RES and ASRES monthly spreads, with 95% Newey–West intervals.](audit_20261207/paired_spreads.png)
 
-- **Data source and sample period.** The paper uses CRSP (CIZ), Compustat and
-  the Jensen–Kelly–Pedersen (JKP) characteristics for January 1972 – December
-  2022. Here daily bars come from the QuantX Dataloader (Massive data,
-  split- and dividend-adjusted), reference data, shares outstanding, quarterly
-  statements, SIC codes, dividends, splits and EDGAR filing dates from Massive
-  REST, and Fama-French factors and the 49-industry SIC map from Kenneth
-  French's data library. Massive daily bars start in September 2003 and its
-  quarterly statements in 2009–2010; bars before 2003 are available only for
-  surviving tickers, which would introduce survivorship bias. The executed
-  sample is therefore bars from January 2008, decomposition and monthly
-  tests from January 2011 to December 2022 (impulse responses and ASRES from
-  January 2012), the last date being the paper's. No series in the load came
-  from a source other than Massive (`non_massive_source` is empty); 58 of
-  10,750 requested tickers returned no bars and are excluded (delisted or
-  renamed names without Massive bars in the window; their share of the
-  universe cannot be computed without bars, and no gap is attributed to
-  them). The Dataloader returned load warnings for 3,710 tickers (series
-  that start after the window start, i.e. later listings).
-- **Universe.** Common stocks (Massive type `CS`) with primary exchange XNYS,
-  XNAS or XASE, active and delisted, collected from year-end reference
-  snapshots 2010–2022, with the paper's 0.003% entry / 0.002% exit
-  market-cap rule (Section 2). The CRSP share-code, issuer-type and
-  incorporation filters have no Massive equivalent. Market equity uses
-  dividend-unadjusted closes times basic shares outstanding from the latest
-  quarterly statement (restated share counts converted to the bars' split
-  basis); share records implying a trailing median monthly turnover below 3%
-  or jumping by more than a factor of 10 are rejected, and sub-cent closes are
-  treated as missing (thresholds not specified in the paper). The resulting
-  universe holds 1,060–1,780 stocks per month.
-- **Characteristics.** The paper uses 151 JKP characteristics; 51 JKP-named
-  characteristics that can be built from bars and Massive statements are used
-  here (market, momentum, volatility, liquidity, valuation, profitability,
-  investment and accruals groups), of which 27–50 pass the paper's coverage
-  and collinearity filters each month. The ranking, normalization and filter
-  rules follow Section 3.
-- **Industries.** SIC codes are the current Massive codes for each security,
-  not the paper's point-in-time Compustat/CRSP SIC history; unmatched codes go
-  to industry 49 (Other).
-- **Earnings announcement dates.** Compustat RDQ is not available. The
-  announcement date is the first 8-K filed between 10 and 100 days after the
-  fiscal quarter end and not after the quarter's 10-Q/10-K, else the 10-Q/10-K
-  filing date (earnings releases are furnished on 8-K). The [-1, +1]
-  trading-day window is applied as in Section 3.
-- **SUE** uses quarterly EPS from Massive statements (4-quarter change over the
-  standard deviation of the previous 8 quarters, Section 4).
-- **Mispricing score (Table 3).** The Stambaugh–Yu–Yuan (2015) score is
-  rebuilt from 8 of its 11 anomalies that the available data allow (net stock
-  issuance, operating accruals, net operating assets, asset growth,
-  investment-to-assets, momentum, gross profitability, return on assets),
-  averaging cross-sectional percentile ranks with at least 5 available; the
-  test window is formation months 2011–2016 (65–68 months per quintile)
-  instead of 1972–2016.
-- **FF3 benchmark (Figure 1).** The paper does not detail the benchmark's
-  window; separate regressions per stock and calendar month with four
-  parameters per stock-month are used.
-- **Figure 2 lookback.** For H = 1 the demeaning uses the mean of the H
-  residuals with divisor max(H − 1, 1), and the lookback ends on the last
-  trading day before the return window.
-- **ASRES spline (Eq. 25).** The paper does not state how the lag-1 knot is
-  treated when lags start at 2; the knot at lag 1 is dropped, leaving 26 tent
-  functions per shock. The two-year burn-in starts at the first decomposition
-  month (January 2011), and the first forecast regressions (January 2012) need
-  252 days of lagged shocks, so the expanding window holds one year of
-  regressions at the first formation date; holding months are January 2013 –
-  December 2022 (120 months) instead of January 1974 – December 2022.
-- **Newey-West lags** for Table 1 are not specified in the paper; automatic
-  lag selection floor(4 (T/100)^(2/9)) is used throughout.
-- **Magnitude gaps.** Reversal and ASRES returns are about one third of the
-  paper's. The Fama-French short-term reversal factor itself earned 0.165% per
-  month in 2013–2022 against 0.421% in 1974–2022 (`exp6_meta.json`), so the replication window
-  has weaker reversal profits than the paper's full sample; whether the paper's
-  own estimates for 2011–2022 are similarly lower is not reported in the
-  paper, and the cause of the gap was not otherwise identified.
+These are full available-window comparisons. All four paired change intervals include zero. The four-specification comparison in Experiment 2 uses a different intersection of stocks and months, which is why the IWB price-model levels differ. In the earlier price-only adaptation of Table 8, the ASRES loading on the short-term reversal factor was +0.040 on IWB (t = 0.31) and −0.161 on QCA (t = −1.19). The paper reports +0.23 (t = 8.21).
 
-## Not reproduced
+## Statistical & Economic Significance
 
-- Results for 1972–2010 (including Table 9's pre-decimalization subsample and
-  Table E.2's original-publication-sample windows): Massive daily bars start in
-  2003 and its quarterly statements in 2009–2010, so CRSP/Compustat-quality
-  data for that period are unavailable from the data sources used.
-- All other comparisons are reported above with their verdicts.
+**Does ASRES improve on a tradable simple reversal?** Table 7 reports +1.18% for ASRES and +1.07% for earnings-adjusted RES traded low minus high, with annualized Sharpe ratios of 2.55 and 2.12. The +0.11 pp difference between rounded means has no paired t-statistic in that table. Our 14-characteristic, capitalization-weighted model with earnings dates allows a direct paired test on common stocks and months. ASRES minus tradable RES averaged **−0.410 pp** on IWB (95% interval [−1.586, +0.767], 14 months) and **+0.996 pp** on QCA ([−0.158, +2.151], 52 months). Neither panel resolves the incremental premium.
+
+The expanded IWB RES estimate through 2022 has t = −2.57 across 17 observed months. Its negative sign reverses after 2022. We used calendar-aware Newey–West errors for monthly spreads and their paired differences. These errors quantify variation within observed months. Missing holding outcomes and selective membership can also affect the means. Subtracting the RES and ASRES rows of the headline table would mix different holding calendars.
+
+## Discrepancies (if any)
+
+- **Earnings timing.** The archive's normal SEC loader discarded form-item numbers. It therefore missed 8-K Item 2.02 filings and could date an earnings event at a later 10-Q or 10-K. The repaired path yielded 64,930 issuer-quarters with an 8-K proxy and 2,040 periodic-filing fallbacks. Changing only that source, keeping capitalization weights and 14 price characteristics fixed, moved ASRES by +0.347 pp on the original IWB snapshot (22 months) and +0.879 pp on QCA (52 months). Both change intervals include zero. A filing date may differ from the first public announcement. [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+- **Returns at exit.** Our primary runs use split-adjusted price returns. Adding identifiable cash dividends on the same expanded IWB portfolios changed RES by +0.007 pp (38 months) and ASRES by −0.056 pp (32 months). Zero months had every constituent of both legs independently verified for total returns. Missing distributions and delisting proceeds can affect the spread in either direction.
+- **Attribution.** Both panels start after US decimalization. Table 9 reports +0.60% per month for ASRES from April 2001 through December 2022, compared with +1.18% over the full period. Our shorter windows still yield negative ASRES means through 2022. Different eligibility rules and incomplete returns leave the causes of the gap unresolved. The paper's pre/post-decimalization comparison and its size results in Table 9 remain open.
+
+## Methodology Issues
+
+IWB uses holdings known at formation and NYSE breakpoints within the eligible holdings. QCA uses a retrospectively liquidity-selected universe and panel-wide breakpoints. Both use a capitalization cap at the observed national NYSE 80th percentile in the weighted comparisons. If a stock already assigned to an extreme quintile lacks a daily holding return, that leg and the monthly spread are missing. This rule protects the formed portfolios from retrospective constituent removal and sharply reduces the IWB holding sample.
+
+A full historical test needs the US CRSP daily and monthly files, including dead securities, distributions, delistings, dated share and exchange attributes, and enough prehistory for the lags. The market-wide denominator is needed for the paper's 0.003% entry and 0.002% exit rules. Compustat announcement dates (RDQ), historical SIC codes and dated CRSP–Compustat links are needed to check the SEC proxies. The paper also uses 151 monthly, security-level Jensen–Kelly–Pedersen characteristics. Finally, aggregate quintile returns and counts from the authors would help check the forecast sign and the last usable 21-day estimation outcome. [Paper](https://www.nber.org/papers/w35840) · [JKP data access](https://jkpfactors.com/data)
+
+## Reliability
+
+The frozen release passed an offline replay from stored inputs. It verified 2,823 file hashes and reproduced 27 comparison tables with relative tolerance 10⁻⁸ and absolute tolerance 10⁻⁹. Portfolio scores were rebuilt from inputs. The updated test suite passed 200 tests with five network-dependent checks excluded. This establishes that the local calculations can be repeated. The authors' historical panel, its security-level signals, and the unrestricted impulse responses still need independent comparison.
+
+## Verdict
+
+**Partially reproduced.** The decomposition gains fit from industries, and the simple residual reversal has the published sign in our pre-2023 overlap. The two available panels do not establish the paper's asymmetric shock response or its incremental ASRES premium. Full empirical reproduction requires the historical universe and returns, the authors' characteristic inputs, and a table-by-table rerun with matched portfolio definitions.

@@ -26,7 +26,9 @@ ratio.
 | `exp/exp5_irf.py` | Section 6: dense (Eq. 19) and spline (Eqs. 22–24) impulse responses, Figure 7 aggregation weights |
 | `exp/exp6_asres.py` | Section 7, Tables 7–9: STREV, RES and ASRES factors |
 
-Results and the comparison with the paper are in `results/RESULTS.md`.
+The December 2026 audit finds a negative RES spread on the available pre-2023 holding months in both panels. The ASRES premium remains unconfirmed. The [replication report](results/RESULTS.md) gives the matched-month comparisons, sample sizes and uncertainty intervals. A [PDF edition](docs/Asymmetric_Reversals_Replication.pdf) is available.
+
+The commands below run the original 2011–2022 implementation. Its [results and deviations from the paper](results/RESULTS_2011_2022.md) document that run. The December audit used separate archived inputs and code.
 
 ## Data
 
@@ -43,7 +45,7 @@ Results and the comparison with the paper are in `results/RESULTS.md`.
 The paper uses CRSP, Compustat and the JKP characteristics for 1972–2022.
 Massive bars and statements cover the later part of that period only; the
 sample used here and all other differences are listed in
-`results/RESULTS.md` ("Deviations from the paper").
+[the original results](results/RESULTS_2011_2022.md) ("Deviations from the paper").
 
 ## Setup and usage
 
