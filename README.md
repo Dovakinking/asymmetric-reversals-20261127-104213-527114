@@ -4,6 +4,8 @@
 "Asymmetric Reversals", NBER Working Paper 35840, October 2026.
 <http://www.nber.org/papers/w35840>. The paper does not link code or data.
 
+[Post-2022 test through 4 December 2026](results/audit_20261207/OUT_OF_SAMPLE.md) covers matched ASRES and tradable RES portfolios, filing dates, next-close execution and costs.
+
 ## What is replicated
 
 The paper splits each stock's daily excess return into a systematic part

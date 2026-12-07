@@ -12,6 +12,8 @@ QuantCodeAutomata replication review · 7 December 2026 · Audited release `asym
 
 [Original 2011–2022 run](RESULTS_2011_2022.md) · [Aggregate comparisons and figures](audit_20261207/) · [PDF edition](../docs/Asymmetric_Reversals_Replication.pdf)
 
+**Post-2022 follow-up.** With execution on the next trading close and a charge of 10 bp per dollar traded, ASRES earned −0.02% per month on QCA and −0.54% on IWB. The follow-up corrects a further timing problem in the archive’s assignment of earnings disclosures to fiscal quarters. [Methods, matched returns and uncertainty](audit_20261207/OUT_OF_SAMPLE.md)
+
 ## Results Comparison
 
 Returns are next-month gross portfolio spreads before trading costs, in percent per month. RES buys the highest past residual returns and sells the lowest, so a negative number indicates reversal. ASRES buys the highest forecast of future residual return and sells the lowest, so a positive number indicates a profitable forecast. The authors reverse the simple RES portfolio to **low minus high** when comparing trading strategies in Table 7.
