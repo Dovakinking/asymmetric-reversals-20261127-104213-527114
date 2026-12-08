@@ -4,6 +4,8 @@
 
 QuantCodeAutomata replication review · 7 December 2026 · Audited release `asymrev_20261128_r1`
 
+[All-market extension through December 4, 2026](all_market_20261208/README.md) reports paired next-close results for 207 overlapping months and 47 full post-2022 months, plus the open December position.
+
 ## Executive Summary
 
 **Verdict — partial replication.** Stocks with the highest past residual returns subsequently underperform those with the lowest in the part of our data that overlaps the paper. On historical holdings of the iShares Russell 1000 ETF (IWB), the expanded model gives **−0.62% per month for RES** across 17 usable months. The paper reports −1.11% over 1972–2022. The asymmetric forecast portfolio (ASRES) gives **−1.13%** across 12 usable months. The paper reports **+1.18%** over 1974–2022. Our panels support the direction of simple reversal in the overlap. They do not establish the reported ASRES premium or the faster rebound after negative shocks. [Paper and publication record](https://www.nber.org/papers/w35840)

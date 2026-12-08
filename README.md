@@ -6,6 +6,8 @@
 
 [Post-2022 test through 4 December 2026](results/audit_20261207/OUT_OF_SAMPLE.md) covers matched ASRES and tradable RES portfolios, filing dates, next-close execution and costs.
 
+[Historical US stock universe, 2003–December 4, 2026](results/all_market_20261208/README.md) includes delisted issues and compares RES with ASRES before and after 2022.
+
 ## What is replicated
 
 The paper splits each stock's daily excess return into a systematic part
