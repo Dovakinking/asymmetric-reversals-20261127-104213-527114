@@ -6,7 +6,7 @@
 
 [Post-2022 test through 4 December 2026](results/audit_20261207/OUT_OF_SAMPLE.md) covers matched ASRES and tradable RES portfolios, filing dates, next-close execution and costs.
 
-[Historical US stock universe, 2003–December 4, 2026](results/all_market_20261208/README.md) includes delisted issues and compares RES with ASRES before and after 2022.
+[Illustrated replication report, 9 December 2026](results/RESULTS.md) compares Tables 1, 7 and 9 with historical U.S. listings and measures how survivor selection and unresolved delisting payouts change ASRES relative to RES. [Aggregate results](results/all_market_20261208/README.md)
 
 ## What is replicated
 
