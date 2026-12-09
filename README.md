@@ -30,7 +30,7 @@ ratio.
 | `exp/exp5_irf.py` | Section 6: dense (Eq. 19) and spline (Eqs. 22–24) impulse responses, Figure 7 aggregation weights |
 | `exp/exp6_asres.py` | Section 7, Tables 7–9: STREV, RES and ASRES factors |
 
-The December 2026 audit finds a negative RES spread on the available pre-2023 holding months in both panels. The ASRES premium remains unconfirmed. The [replication report](results/RESULTS.md) gives the matched-month comparisons, sample sizes and uncertainty intervals. A [PDF edition](docs/Asymmetric_Reversals_Replication.pdf) is available.
+Across 207 paired holding months through December 2022, next-close gross means in the historical U.S. universe were +0.28% for tradable RES and +0.19% for ASRES. Both means were negative over the 47 full months from January 2023 through November 2026. The [replication report](results/RESULTS.md) gives the paper comparison, paired confidence intervals and survivor-selection test. A [PDF edition](docs/Asymmetric_Reversals_Replication.pdf) is available.
 
 The commands below run the original 2011–2022 implementation. Its [results and deviations from the paper](results/RESULTS_2011_2022.md) document that run. The December audit used separate archived inputs and code.
 
